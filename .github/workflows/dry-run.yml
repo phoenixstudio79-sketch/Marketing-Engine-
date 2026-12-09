@@ -1,0 +1,35 @@
+name: Marketing Engine - Draft Generator
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: Project ID
+        required: true
+        default: dailyculture
+      count:
+        description: Number of draft Pins (1-20)
+        required: true
+        default: "5"
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install requirements
+        run: pip install -r requirements.txt
+      - name: Generate draft Pins
+        run: python main.py --project "${{ inputs.project }}" --mode dry-run --count "${{ inputs.count }}"
+      - name: Upload drafts
+        uses: actions/upload-artifact@v4
+        with:
+          name: pinterest-drafts-${{ inputs.project }}
+          path: output/${{ inputs.project }}/
+          if-no-files-found: error
