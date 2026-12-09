@@ -1,0 +1,32 @@
+{
+  "project_id": "replace-me",
+  "name": "New project",
+  "language": "en",
+  "website_url": "",
+  "destination_url": "",
+  "enabled": false,
+  "pins_per_day": 5,
+  "image": {
+    "width": 1000,
+    "height": 1500,
+    "format": "PNG"
+  },
+  "pinterest": {
+    "enabled": false,
+    "board_id": "",
+    "image_host": "",
+    "publish_mode": "disabled"
+  },
+  "content_sources": {
+    "mode": "local_json",
+    "questions_file": "content.json",
+    "puzzles_file": ""
+  },
+  "brand": {
+    "name": "",
+    "tagline": "",
+    "background_color": "#0B1020",
+    "text_color": "#FFFFFF",
+    "accent_color": "#8B5CF6"
+  }
+}
