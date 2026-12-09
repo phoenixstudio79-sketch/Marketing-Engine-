@@ -1,0 +1,39 @@
+{
+  "_notice": "SAMPLE DATA ONLY. Replace with verified DailyCulture questions and Word Builder content before publishing.",
+  "quiz_topics": [
+    {
+      "id": "sample-001",
+      "topic": "General knowledge",
+      "question": "Which planet is known as the Red Planet?",
+      "answer": "Mars",
+      "fact": "Mars appears reddish because iron minerals in its soil oxidize."
+    },
+    {
+      "id": "sample-002",
+      "topic": "Science",
+      "question": "What is the chemical symbol for water?",
+      "answer": "H2O",
+      "fact": "A water molecule contains two hydrogen atoms and one oxygen atom."
+    }
+  ],
+  "word_builder": [
+    {
+      "id": "sample-word-001",
+      "letters": [
+        "S",
+        "T",
+        "A",
+        "R",
+        "E",
+        "D",
+        "P"
+      ],
+      "example_words": [
+        "STAR",
+        "READ",
+        "TREAD"
+      ],
+      "note": "Sample only; validate against the game's approved dictionary."
+    }
+  ]
+}
