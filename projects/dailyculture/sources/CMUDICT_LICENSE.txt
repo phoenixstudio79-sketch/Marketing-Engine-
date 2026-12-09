@@ -1,0 +1,70 @@
+CMU PRONOUNCING DICTIONARY (CMUDICT) — LICENSE AND ATTRIBUTION
+
+Source repository: https://github.com/cmusphinx/cmudict
+Pinned source commit: 74790861f652b15e4ac49015a90074ad62a27690
+Source file: https://raw.githubusercontent.com/cmusphinx/cmudict/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict
+CMUdict SHA-256: 81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22
+Original LICENSE SHA-256: bd4ce8e44170a5f9f481310ca85c51de3c4f851a65e679b40e603b143bd3542a
+Retrieval / verification date: 2026-11-23
+
+This project distributes a filtered subset of CMUdict for the DailyCulture
+Word Builder game. The CMUdict-derived core contains 15,662 word entries. The
+complete game dictionary contains 15,709 entries: the CMUdict-derived core plus
+47 supplementary entries selected by DailyCulture during editorial review.
+
+The 47 supplementary entries are not CMUdict records and are not represented
+as being sourced from CMUdict. They are listed here for transparent attribution:
+
+HER, HIS, ITS, ONE, OUR, SIX, TEN, TWO, VAN, THEIR, YOUR, THREE, FOUR, FIVE,
+WHOSE, FINE, SEVEN, EIGHT, NINE, ZERO, NINETY, ACORN, BEAD, DEITY, DOZE,
+PARROT, SLAY, GERMAN, GREEK, LATIN, GODLY, SLOTH, HIVES, SPINES, TIDING,
+TOASTS, STILE, SORTER, SPREES, ACME, ARAB, GRUEL, INTER, ORIENT, TSAR,
+TURK, TURKS.
+
+During editorial review, ACME, ARAB, GRUEL, INTER, ORIENT, TSAR, TURK and
+TURKS were cross-checked against Cambridge and Collins dictionary references.
+The other supplementary entries were selected during review of the game's
+puzzles and word-list coverage; this notice does not claim that they were
+copied from, or individually sourced to, another dictionary.
+
+No dictionary definitions, example sentences or pronunciation records from
+Cambridge or Collins are reproduced in the game dictionary. The CMUdict BSD-style
+license notice below applies to the CMUdict-derived material. The supplementary
+entries are identified separately and are not claimed as CMUdict-derived.
+
+The complete upstream LICENSE text follows unchanged:
+
+--------------------------------------------------------------------------------
+Copyright (C) 1993-2015 Carnegie Mellon University. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+   The contents of this file are deemed to be source code.
+
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in
+   the documentation and/or other materials provided with the
+   distribution.
+
+This work was supported in part by funding from the Defense Advanced
+Research Projects Agency, the Office of Naval Research and the National
+Science Foundation of the United States of America, and by member
+companies of the Carnegie Mellon Sphinx Speech Consortium. We acknowledge
+the contributions of many volunteers to the expansion and improvement of
+this dictionary.
+
+THIS SOFTWARE IS PROVIDED BY CARNEGIE MELLON UNIVERSITY ``AS IS'' AND
+ANY EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL CARNEGIE MELLON UNIVERSITY
+NOR ITS EMPLOYEES BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
