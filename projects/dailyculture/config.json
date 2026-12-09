@@ -6,6 +6,7 @@
   "destination_url": "",
   "enabled": true,
   "pins_per_day": 5,
+  "content_rotation_start": "2026-12-09",
   "image": {
     "width": 1000,
     "height": 1500,
@@ -19,8 +20,8 @@
   },
   "content_sources": {
     "mode": "local_json",
-    "questions_file": "projects/dailyculture/content.json",
-    "puzzles_file": ""
+    "questions_file": "projects/dailyculture/sources/questions.json",
+    "puzzles_file": "projects/dailyculture/sources/puzzles.json"
   },
   "brand": {
     "name": "DailyCulture",
