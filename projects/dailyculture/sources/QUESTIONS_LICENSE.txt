@@ -1,0 +1,23 @@
+DAILYCULTURE TRIVIA QUESTION BANK — ATTRIBUTION & LICENSE
+
+Dataset: questions.json
+Dataset version: 3.0
+Question count: 750
+
+1. Third-party source
+Most questions and base answers in this dataset are adapted from the Open Trivia Database (OpenTDB): https://opentdb.com/ . OpenTDB makes its API data available under the Creative Commons Attribution-ShareAlike 4.0 International license (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/ .
+
+2. Attribution
+Trivia questions and base answers adapted from the Open Trivia Database (OpenTDB), https://opentdb.com/ , under CC BY-SA 4.0.
+
+3. Changes made by DailyCulture
+The dataset has been consolidated from 15 category batches; HTML character entities were decoded; the schema and metadata were normalized; answer options were retained in a four-choice format; a duplicate question was removed; three additional questions were authored by DailyCulture and checked against the Royal Society of Chemistry, NASA and the Government of Canada; and editorial explanations were added or refined by DailyCulture.
+
+4. ShareAlike
+The complete questions.json dataset, including the adaptations and editorial additions distributed with it, is made available under CC BY-SA 4.0. You may share and adapt the dataset, including commercially, provided you comply with the license terms: give appropriate credit, link to the license, indicate changes, and distribute adaptations under the same license. Do not apply additional legal or technological restrictions that prevent others from exercising the licensed rights.
+
+5. App code and design are separate
+The CC BY-SA license applies to the trivia dataset, not automatically to DailyCulture application code, branding, visual design or other separately identified proprietary assets. Their rights are described in the website Terms of Use.
+
+6. Warranty
+The dataset is provided without warranty. Please report suspected errors through the DailyCulture Contact page.
