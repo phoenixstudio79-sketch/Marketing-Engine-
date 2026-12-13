@@ -1,4 +1,4 @@
-name: Marketing Engine - Draft Generator
+name: Marketing Engine - Generate and Publish Pins
 
 on:
   workflow_dispatch:
@@ -8,9 +8,17 @@ on:
         required: true
         default: dailyculture
       count:
-        description: Number of draft Pins (1-20)
+        description: Number of Pins (1-20)
         required: true
         default: "5"
+      mode:
+        description: Generate drafts or publish to Pinterest
+        type: choice
+        required: true
+        default: dry-run
+        options:
+          - dry-run
+          - publish
 
 permissions:
   contents: read
@@ -25,11 +33,14 @@ jobs:
           python-version: "3.12"
       - name: Install requirements
         run: pip install -r requirements.txt
-      - name: Generate draft Pins
-        run: python main.py --project "${{ inputs.project }}" --mode dry-run --count "${{ inputs.count }}"
-      - name: Upload drafts
+      - name: Generate and process Pins
+        env:
+          PINTEREST_ACCESS_TOKEN: ${{ secrets.PINTEREST_ACCESS_TOKEN }}
+          PINTEREST_BOARD_ID: ${{ secrets.PINTEREST_BOARD_ID }}
+        run: python main.py --project "${{ inputs.project }}" --mode "${{ inputs.mode }}" --count "${{ inputs.count }}"
+      - name: Upload generated images and records
         uses: actions/upload-artifact@v4
         with:
-          name: pinterest-drafts-${{ inputs.project }}
+          name: pinterest-${{ inputs.mode }}-${{ inputs.project }}
           path: output/${{ inputs.project }}/
           if-no-files-found: error
