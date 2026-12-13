@@ -8,8 +8,8 @@ Reusable Pinterest marketing engine. DailyCulture is the first configured projec
 - DailyCulture source banks copied into this repository: 750 quiz questions and 1,000 Word Builder puzzles.
 - Their accompanying attribution/license files are retained in `projects/dailyculture/sources/`.
 - The original DailyCulture repository remains unchanged.
-- Current workflow creates draft images and metadata only.
-- Pinterest publishing is disabled until account/API configuration and a reviewed end-to-end test are complete.
+- The engine can publish image Pins directly with Pinterest API `image_base64`; no external image host (R2/ImageKit) is required.
+- Pinterest publishing remains disabled until the developer app is approved and OAuth credentials plus a board ID are configured.
 
 ## DailyCulture source data
 
@@ -29,7 +29,7 @@ python main.py --project dailyculture --mode dry-run --count 5
 
 ## GitHub Actions
 
-Open **Actions → Marketing Engine - Draft Generator → Run workflow**. Select `dailyculture` and `5`. The workflow uploads the generated drafts as an artifact. It does not publish to Pinterest.
+Open **Actions → Marketing Engine - Generate and Publish Pins → Run workflow**. Select `dailyculture`, `5`, and `dry-run` to generate only. Choose `publish` only after the Pinterest app is approved, GitHub secrets are set, and `pinterest.enabled` is true.
 
 ## Add another project
 
@@ -43,8 +43,10 @@ Open **Actions → Marketing Engine - Draft Generator → Run workflow**. Select
 - Set the actual DailyCulture website URL as the project destination.
 - Configure a Pinterest developer app and OAuth access securely.
 - Confirm the correct Pinterest board ID and required API permissions.
-- Choose a stable public image host; this repository's source files are not a public image host.
-- Implement and test publication scheduling, duplicate prevention, and failure handling.
-- Keep publication disabled until a one-Pin manual approval test succeeds.
+- Add GitHub Actions secrets `PINTEREST_ACCESS_TOKEN` and `PINTEREST_BOARD_ID` after Pinterest app approval.
+- Set `pinterest.enabled` to `true` in the project's config only after credentials and board selection are ready.
+- The publisher sends the generated PNG as Base64 in `POST /v5/pins`; no public image URL or third-party image host is used.
+- Publication history is stored in `output/<project>/published.json` and committed by the publish workflow to avoid re-publishing the same generated draft.
+- Run a one-Pin publish test first, then use the workflow's `publish` mode for the planned five-Pin batch.
 
 Never commit access tokens, client secrets, or private credentials.
