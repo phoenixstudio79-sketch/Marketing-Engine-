@@ -18,7 +18,7 @@ The engine reads:
 - `projects/dailyculture/sources/questions.json`
 - `projects/dailyculture/sources/puzzles.json`
 
-The current daily mix is three quiz concepts and two Word Builder concepts. Content rotates by date from `content_rotation_start` in the project config. This is a deterministic rotation; it does not yet record Pinterest publication history.
+The current daily mix is three quiz concepts and two Word Builder concepts. Content rotates by date from `content_rotation_start` in the project config. Published draft IDs are recorded in `output/<project>/published.json` so a repeated workflow run skips the same drafts.
 
 ## Run locally
 
