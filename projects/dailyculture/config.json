@@ -15,7 +15,7 @@
   "pinterest": {
     "enabled": false,
     "board_id": "",
-    "image_host": "",
+    "media_source": "image_base64",
     "publish_mode": "disabled"
   },
   "content_sources": {
