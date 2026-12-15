@@ -121,7 +121,7 @@ def _quiz(image, config, draft, variant, accent):
                 label = label[:-2] + "…"
             d.text((x+58, y0+14), label, font=font(20, True), fill="#182038")
     else:
-        d.text((118, 955), "ONE QUESTION. FOUR OPTIONS. ONE CH chance.", font=font(24, True), fill="#182038")
+        d.text((118, 955), "ONE QUESTION. FOUR OPTIONS. ONE CHANCE.", font=font(24, True), fill="#182038")
     # CTA footer
     d.rounded_rectangle((82, 1200, 918, 1338), radius=30, fill=accent)
     d.text((500, 1268), "TAKE TODAY’S CHALLENGE  →", font=font(31, True), fill="#FFFFFF", anchor="mm")
