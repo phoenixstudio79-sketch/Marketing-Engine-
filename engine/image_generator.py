@@ -68,12 +68,7 @@ def _base(config, variant, accent):
     glow = glow.filter(ImageFilter.GaussianBlur(100))
     image = Image.alpha_composite(image, glow)
     d = ImageDraw.Draw(image)
-    # Subtle editorial grid and framing.
-    for x in range(70, 1000, 70):
-        d.line((x, 0, x, 1500), fill=(255, 255, 255, 9), width=1)
-    for y in range(70, 1500, 70):
-        d.line((0, y, 1000, y), fill=(255, 255, 255, 7), width=1)
-    d.rounded_rectangle((42, 42, 958, 1458), radius=42, outline=(255,255,255,42), width=2)
+    # Clean background: no grid or frame, keeping the text and tiles prominent.
     return image
 
 def ImageColor(value):
