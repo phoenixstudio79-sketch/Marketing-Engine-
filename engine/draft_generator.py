@@ -16,7 +16,6 @@ def build_drafts(config, content, keywords, count=5):
     questions = question_bank.get("questions", [])
     puzzles = puzzle_bank.get("puzzles", [])
 
-    # DailyCulture mix: three quiz ideas and two Word Builder ideas.
     quiz_count = min(3, count)
     word_count = max(0, count - quiz_count)
     candidates = []
@@ -29,15 +28,15 @@ def build_drafts(config, content, keywords, count=5):
         if not question:
             continue
         options = q.get("options", [])
-        category = q.get("category", "General Knowledge")
-        prompt = question
-        if options:
-            prompt += "\n" + "  •  ".join(str(x) for x in options)
         candidates.append({
-            "source_id": str(q.get("id", "")), "kind": "quiz",
-            "title": question, "description": f"Test your knowledge: {question}",
-            "overlay": "DAILY QUIZ", "category": category,
-            "difficulty": q.get("difficulty", "")
+            "source_id": str(q.get("id", "")),
+            "kind": "quiz",
+            "title": question,
+            "description": f"Can you answer this general knowledge question? Play the DailyCulture quiz and test yourself.",
+            "overlay": "DAILY QUIZ",
+            "category": q.get("category", "General Knowledge"),
+            "difficulty": q.get("difficulty", ""),
+            "options": options
         })
 
     for offset in range(word_count):
@@ -45,29 +44,31 @@ def build_drafts(config, content, keywords, count=5):
             break
         puzzle = puzzles[(day * 2 + offset) % len(puzzles)]
         letters = puzzle.get("letters", [])
-        if not letters:
+        if len(letters) != 7:
             continue
-        letter_text = "  ".join(str(letter) for letter in letters)
+        letter_text = " ".join(str(letter).upper() for letter in letters)
         candidates.append({
-            "source_id": str(puzzle.get("id", "")), "kind": "word_builder",
-            "title": f"Build words from: {letter_text}",
-            "description": "How many words can you build from these seven letters? Try the Word Builder challenge.",
-            "overlay": "WORD BUILDER", "letters": letters
+            "source_id": str(puzzle.get("id", "")),
+            "kind": "word_builder",
+            "title": f"Can you build words from {letter_text}?",
+            "description": "Seven letters. Sixty seconds. How many words can you find? Play the free Word Builder game.",
+            "overlay": "WORD BUILDER",
+            "letters": letters
         })
 
-    primary = keywords.get("primary", [])
-    secondary = keywords.get("secondary", [])
     drafts = []
     for item in candidates[:count]:
         fingerprint = hashlib.sha256(
             (item["kind"] + "|" + item["source_id"] + "|" + item["title"]).encode("utf-8")
         ).hexdigest()
-        terms = primary[:2] + secondary[:2]
-        description = item["description"]
-        if terms:
-            description += " Explore " + ", ".join(terms) + "."
+        if item["kind"] == "word_builder":
+            terms = ["word games", "word puzzle", "vocabulary game", "brain games"]
+        else:
+            terms = ["general knowledge quiz", "daily quiz", "quiz challenge", "learn something new"]
+        description = item["description"] + " " + " ".join(terms[:2])
         drafts.append({
-            **item, "id": fingerprint[:16],
+            **item,
+            "id": fingerprint[:16],
             "pin_title": item["title"][:100],
             "pin_description": description[:800],
             "destination_url": config.get("destination_url", ""),
