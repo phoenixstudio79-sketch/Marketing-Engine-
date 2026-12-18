@@ -27,7 +27,7 @@ on:
       template_path:
         description: Repository path to the Geography background image
         required: false
-        default: assets/templates/geography/world-discovery.webp
+        default: " world-discovery.png"
 
 permissions:
   contents: write
