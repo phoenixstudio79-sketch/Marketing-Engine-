@@ -19,6 +19,15 @@ on:
         options:
           - dry-run
           - publish
+      template_test:
+        description: Run one Geography background-template test (dry-run only)
+        type: boolean
+        required: true
+        default: false
+      template_path:
+        description: Repository path to the Geography background image
+        required: false
+        default: assets/templates/geography/world-discovery.webp
 
 permissions:
   contents: write
@@ -37,7 +46,16 @@ jobs:
         env:
           PINTEREST_ACCESS_TOKEN: ${{ secrets.PINTEREST_ACCESS_TOKEN }}
           PINTEREST_BOARD_ID: ${{ secrets.PINTEREST_BOARD_ID }}
-        run: python main.py --project "${{ inputs.project }}" --mode "${{ inputs.mode }}" --count "${{ inputs.count }}"
+        run: |
+          if [ "${{ inputs.template_test }}" = "true" ]; then
+            if [ "${{ inputs.mode }}" != "dry-run" ]; then
+              echo "Template test can only run in dry-run mode."
+              exit 1
+            fi
+            python main.py --project "${{ inputs.project }}" --mode dry-run --count 1 --template-test --template-path "${{ inputs.template_path }}"
+          else
+            python main.py --project "${{ inputs.project }}" --mode "${{ inputs.mode }}" --count "${{ inputs.count }}"
+          fi
       - name: Upload generated images and records
         uses: actions/upload-artifact@v4
         with:
@@ -46,7 +64,7 @@ jobs:
           if-no-files-found: error
 
       - name: Save publication history
-        if: always() && inputs.mode == 'publish'
+        if: always() && inputs.mode == 'publish' && inputs.template_test == false
         run: |
           if [ -f "output/${{ inputs.project }}/published.json" ]; then
             git config user.name "github-actions[bot]"
