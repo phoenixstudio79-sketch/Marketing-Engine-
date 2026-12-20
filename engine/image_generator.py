@@ -119,7 +119,7 @@ def _quiz(image, config, draft, variant, accent):
     d.text((500, 1268), "TAKE TODAY’S CHALLENGE  →", font=font(31, True), fill="#FFFFFF", anchor="mm")
     site = config.get("website_url", "").replace("https://", "").replace("http://", "").rstrip("/")
     if site:
-        d.text((500, 1390), f"A fresh question every day • {site}", font=font(21), fill=(255,255,255,190))
+        d.text((500, 1390), f"A fresh question every day • {site}", font=font(21), fill=(255,255,255,190), anchor="mm")
 
 
 def _word_builder(image, config, draft, variant, accent):
@@ -149,7 +149,7 @@ def _word_builder(image, config, draft, variant, accent):
     d.text((500, 1328), "BUILD WORDS. BEAT THE CLOCK.  →", font=font(27, True), fill="#FFFFFF", anchor="mm")
     site = config.get("website_url", "").replace("https://", "").replace("http://", "").rstrip("/")
     if site:
-        d.text((500, 1420), f"Play free at {site}", font=font(21), fill=(255,255,255,190))
+        d.text((500, 1420), f"Play free at {site}", font=font(21), fill=(255,255,255,190), anchor="mm")
 
 
 def _tool_spotlight(image, config, draft, variant, accent):
