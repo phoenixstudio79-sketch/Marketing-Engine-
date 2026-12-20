@@ -1,0 +1,20 @@
+{
+  "project_id": "schooltools",
+  "name": "School Tools",
+  "language": "en",
+  "website_url": "",
+  "destination_url": "",
+  "enabled": true,
+  "pins_per_day": 5,
+  "content_rotation_start": "2026-12-20",
+  "image": {"width": 1000, "height": 1500, "format": "PNG"},
+  "pinterest": {"enabled": false, "board_id": "", "media_source": "image_base64", "publish_mode": "disabled"},
+  "content_sources": {"mode": "local_json", "questions_file": "", "puzzles_file": ""},
+  "brand": {
+    "name": "School Tools",
+    "tagline": "Learn • Teach • Grow",
+    "background_color": "#0B1020",
+    "text_color": "#FFFFFF",
+    "accent_color": "#2563EB"
+  }
+}
