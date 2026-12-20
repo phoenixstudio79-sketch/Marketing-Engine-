@@ -1,0 +1,75 @@
+{
+  "_notice": "Campaign concepts only, not proof that tools are live. Keep status=draft until each promoted page and tool is verified.",
+  "campaigns": [
+    {
+      "id": "math-learning",
+      "status": "draft",
+      "category": "Math",
+      "headline": "Make Math Easier",
+      "subheadline": "Helpful tools for everyday math practice",
+      "benefit": "Explore practical math support for students and families.",
+      "keywords": [
+        "math tools",
+        "math practice",
+        "student resources"
+      ],
+      "destination_path": "/math-tools/"
+    },
+    {
+      "id": "writing-tools",
+      "status": "draft",
+      "category": "Writing",
+      "headline": "Write With Confidence",
+      "subheadline": "Writing support for clearer schoolwork",
+      "benefit": "Discover useful writing helpers for students.",
+      "keywords": [
+        "writing tools",
+        "grammar help",
+        "student writing"
+      ],
+      "destination_path": "/writing-tools/"
+    },
+    {
+      "id": "teacher-resources",
+      "status": "draft",
+      "category": "Teachers",
+      "headline": "More Time For Teaching",
+      "subheadline": "Practical resources for busy educators",
+      "benefit": "Explore ideas and resources designed for classroom workflows.",
+      "keywords": [
+        "teacher resources",
+        "classroom tools",
+        "teaching ideas"
+      ],
+      "destination_path": "/teacher-tools/"
+    },
+    {
+      "id": "study-skills",
+      "status": "draft",
+      "category": "Study Skills",
+      "headline": "Study Smarter",
+      "subheadline": "Build better habits one step at a time",
+      "benefit": "Explore study support for planning, focus, and revision.",
+      "keywords": [
+        "study tools",
+        "study skills",
+        "homework planner"
+      ],
+      "destination_path": "/study-tools/"
+    },
+    {
+      "id": "worksheets",
+      "status": "draft",
+      "category": "Worksheets",
+      "headline": "Learning Starts Here",
+      "subheadline": "Ideas for practice at home and school",
+      "benefit": "Find learning activities and worksheet resources.",
+      "keywords": [
+        "worksheets",
+        "learning activities",
+        "printable resources"
+      ],
+      "destination_path": "/worksheets/"
+    }
+  ]
+}

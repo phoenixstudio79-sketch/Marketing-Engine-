@@ -1,0 +1,21 @@
+{
+  "project_id": "schooltools",
+  "name": "School Tools",
+  "language": "en",
+  "website_url": "",
+  "destination_url": "",
+  "pins_per_day": 5,
+  "content_rotation_start": "2026-12-20",
+  "pinterest": {
+    "enabled": false,
+    "board_id": "",
+    "media_source": "image_base64"
+  },
+  "brand": {
+    "name": "School Tools",
+    "tagline": "Learn • Teach • Grow",
+    "accent_color": "#2563EB",
+    "secondary_color": "#38BDF8",
+    "cta": "EXPLORE SCHOOL TOOLS"
+  }
+}

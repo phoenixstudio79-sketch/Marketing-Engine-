@@ -1,1 +1,1 @@
-"""Reusable Pinterest marketing engine."""
+'''School Tools Pinterest engine.'''
