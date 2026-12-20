@@ -1,0 +1,10 @@
+{
+  "_notice": "Initial campaign concepts only. Before publishing, verify that each promoted tool exists on the School Tools website and replace copy/URLs as needed.",
+  "tool_spotlights": [
+    {"id":"math-practice","category":"Math Learning","title":"Make Math Practice Easier","benefit":"Quick practice activities can help students build confidence one skill at a time.","description":"Discover practical math learning resources for students.","cta":"Explore math tools","keywords":["math learning tools","math practice","student resources"]},
+    {"id":"writing-support","category":"Writing Tools","title":"Build Better Writing Habits","benefit":"Simple writing support helps learners organize ideas and communicate clearly.","description":"Explore useful writing resources for students and teachers.","cta":"Explore writing tools","keywords":["writing tools for students","writing resources","student tools"]},
+    {"id":"teacher-planning","category":"Teacher Resources","title":"Save Time on Lesson Planning","benefit":"Well-organized teaching resources make classroom preparation more manageable.","description":"Find practical resources designed to support teachers.","cta":"Explore teacher tools","keywords":["teacher tools","lesson planning resources","classroom resources"]},
+    {"id":"study-planning","category":"Study Skills","title":"Create a Smarter Study Routine","benefit":"A clear study plan helps students organize tasks and make steady progress.","description":"Discover study and organization resources for learners.","cta":"Explore study tools","keywords":["study tools","study planner","student organization"]},
+    {"id":"worksheets","category":"Worksheets","title":"Bring Learning Beyond the Screen","benefit":"Printable learning activities give students another way to practice key skills.","description":"Explore printable learning resources for home and classroom use.","cta":"Explore worksheets","keywords":["printable worksheets","learning printables","classroom activities"]}
+  ]
+}
