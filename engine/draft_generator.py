@@ -17,7 +17,7 @@ def _tool_candidates(content, day, count):
     if not items:
         return candidates
     for offset in range(min(count, len(items))):
-        tool = items[(day * count + offset) % len(items)]
+        tool = items[(day + offset) % len(items)]
         title = str(tool.get("title", "")).strip()
         benefit = str(tool.get("benefit", "")).strip()
         if not title or not benefit:
