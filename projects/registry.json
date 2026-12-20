@@ -1,11 +1,6 @@
 {
   "projects": [
-    {
-      "id": "dailyculture",
-      "enabled": true,
-      "config": "projects/dailyculture/config.json",
-      "content": "projects/dailyculture/content.json",
-      "keywords": "projects/dailyculture/keywords.json"
-    }
+    {"id":"dailyculture","enabled":true,"config":"projects/dailyculture/config.json","content":"projects/dailyculture/content.json","keywords":"projects/dailyculture/keywords.json"},
+    {"id":"schooltools","enabled":true,"config":"projects/schooltools/config.json","content":"projects/schooltools/content.json","keywords":"projects/schooltools/keywords.json"}
   ]
 }

@@ -1,8 +1,9 @@
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-import math
+import hashlib
 
 ROOT = Path(__file__).resolve().parents[1]
+
 
 def font(size, bold=False):
     candidates = [
@@ -15,6 +16,7 @@ def font(size, bold=False):
         except OSError:
             pass
     return ImageFont.load_default()
+
 
 def _gradient(size, top, bottom):
     w, h = size
@@ -29,8 +31,9 @@ def _gradient(size, top, bottom):
             px[x, y] = color
     return image
 
+
 def _fit_lines(draw, text, fnt, max_width, max_lines=5):
-    words = str(text).replace("\n", " ").split()
+    words = str(text).replace("\\n", " ").split()
     lines, line = [], ""
     for word in words:
         candidate = (line + " " + word).strip()
@@ -49,38 +52,37 @@ def _fit_lines(draw, text, fnt, max_width, max_lines=5):
         lines[-1] = lines[-1].rstrip() + "…"
     return lines
 
+
 def _center_text(draw, xy, text, fnt, fill, anchor="mm"):
     draw.text(xy, text, font=fnt, fill=fill, anchor=anchor)
 
+
 def _base(config, variant, accent):
-    w, h = 1000, 1500
-    palettes = [
-        ("#080D1C", "#17113B"),
-        ("#10152A", "#092D3A"),
-        ("#160D2C", "#31143E"),
-    ]
+    palettes = [("#080D1C", "#17113B"), ("#10152A", "#092D3A"), ("#160D2C", "#31143E")]
     top, bottom = palettes[variant % len(palettes)]
-    image = _gradient((w, h), top, bottom).convert("RGBA")
-    glow = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    image = _gradient((1000, 1500), top, bottom).convert("RGBA")
+    glow = Image.new("RGBA", (1000, 1500), (0, 0, 0, 0))
     gd = ImageDraw.Draw(glow)
     gd.ellipse((590, -190, 1200, 420), fill=(*ImageColor(accent), 85))
     gd.ellipse((-260, 930, 420, 1600), fill=(37, 99, 235, 55))
-    glow = glow.filter(ImageFilter.GaussianBlur(100))
-    image = Image.alpha_composite(image, glow)
-    d = ImageDraw.Draw(image)
-    # Clean background: no grid or frame, keeping the text and tiles prominent.
-    return image
+    return Image.alpha_composite(image, glow.filter(ImageFilter.GaussianBlur(100)))
+
 
 def ImageColor(value):
     value = value.lstrip("#")
     return tuple(int(value[i:i+2], 16) for i in (0, 2, 4))
 
+
 def _brand(draw, config, accent):
-    name = config.get("brand", {}).get("name", "DailyCulture")
-    draw.rounded_rectangle((76, 76, 360, 142), radius=30, fill=(255,255,255,22), outline=(255,255,255,45), width=2)
+    brand = config.get("brand", {})
+    name = brand.get("name", "Your Brand")
+    tagline = brand.get("tagline", "")
+    draw.rounded_rectangle((76, 76, 520, 142), radius=30, fill=(255,255,255,22), outline=(255,255,255,45), width=2)
     draw.ellipse((96, 96, 126, 126), fill=(*ImageColor(accent), 255))
-    draw.text((146, 91), name, font=font(30, True), fill="#FFFFFF")
-    draw.text((922, 103), "PLAY • LEARN • DISCOVER", font=font(15, True), fill=(255,255,255,175), anchor="ra")
+    draw.text((146, 91), name[:22], font=font(30, True), fill="#FFFFFF")
+    if tagline:
+        draw.text((922, 103), tagline[:32].upper(), font=font(15, True), fill=(255,255,255,175), anchor="ra")
+
 
 def _quiz(image, config, draft, variant, accent):
     d = ImageDraw.Draw(image)
@@ -89,25 +91,21 @@ def _quiz(image, config, draft, variant, accent):
     d.rounded_rectangle((82, 274, 260, 282), radius=4, fill=accent)
     d.text((82, 330), "CAN YOU", font=font(76, True), fill="#FFFFFF")
     d.text((82, 420), "GET IT RIGHT?", font=font(76, True), fill=accent)
-    # Large question panel.
     d.rounded_rectangle((70, 555, 930, 1115), radius=38, fill=(255,255,255,245), outline=(255,255,255,255), width=2)
     d.ellipse((790, 505, 950, 665), fill=(*ImageColor(accent), 255))
     _center_text(d, (870, 585), "?", font(112, True), "#FFFFFF")
     question = draft.get("title", "Test your general knowledge")
     qfont = font(48 if len(question) < 75 else 41, True)
-    lines = _fit_lines(d, question, qfont, 730, 4)
     y = 650
-    for line in lines:
+    for line in _fit_lines(d, question, qfont, 730, 4):
         d.text((118, y), line, font=qfont, fill="#10152A")
         y += 66
-    # Answer-choice teaser cards, no answer revealed.
     options = draft.get("options", [])[:4]
     if options:
         d.text((118, 920), "PICK YOUR ANSWER", font=font(19, True), fill="#65708A")
         for i, option in enumerate(options):
             col, row = i % 2, i // 2
-            x = 118 + col * 390
-            y0 = 960 + row * 66
+            x, y0 = 118 + col * 390, 960 + row * 66
             d.rounded_rectangle((x, y0, x+360, y0+52), radius=16, fill="#EEF0F8")
             d.ellipse((x+12, y0+11, x+42, y0+41), fill=(*ImageColor(accent), 255))
             d.text((x+27, y0+26), chr(65+i), font=font(16, True), fill="#FFFFFF", anchor="mm")
@@ -117,10 +115,12 @@ def _quiz(image, config, draft, variant, accent):
             d.text((x+58, y0+14), label, font=font(20, True), fill="#182038")
     else:
         d.text((118, 955), "ONE QUESTION. FOUR OPTIONS. ONE CHANCE.", font=font(24, True), fill="#182038")
-    # CTA footer
     d.rounded_rectangle((82, 1200, 918, 1338), radius=30, fill=accent)
     d.text((500, 1268), "TAKE TODAY’S CHALLENGE  →", font=font(31, True), fill="#FFFFFF", anchor="mm")
-    d.text((500, 1390), "A fresh question every day • dailyculture.app", font=font(21), fill=(255,255,255,190), anchor="mm")
+    site = config.get("website_url", "").replace("https://", "").replace("http://", "").rstrip("/")
+    if site:
+        d.text((500, 1390), f"A fresh question every day • {site}", font=font(21), fill=(255,255,255,190), anchor="mm")
+
 
 def _word_builder(image, config, draft, variant, accent):
     d = ImageDraw.Draw(image)
@@ -132,7 +132,6 @@ def _word_builder(image, config, draft, variant, accent):
     letters = [str(x).upper()[:1] for x in draft.get("letters", [])[:7]]
     if len(letters) < 7:
         letters = list("PUZZLES")
-    # Floating letter tiles, staggered for depth and energy.
     positions = [(150,690),(385,650),(620,700),(255,925),(500,910),(735,925),(490,1140)]
     rotations = [-7,5,-4,4,-5,7,1]
     for i, (letter, (cx, cy)) in enumerate(zip(letters, positions)):
@@ -148,15 +147,44 @@ def _word_builder(image, config, draft, variant, accent):
     d = ImageDraw.Draw(image)
     d.rounded_rectangle((82, 1275, 918, 1380), radius=28, fill=accent)
     d.text((500, 1328), "BUILD WORDS. BEAT THE CLOCK.  →", font=font(27, True), fill="#FFFFFF", anchor="mm")
-    d.text((500, 1420), "Play free at dailyculture.app", font=font(21), fill=(255,255,255,190), anchor="mm")
+    site = config.get("website_url", "").replace("https://", "").replace("http://", "").rstrip("/")
+    if site:
+        d.text((500, 1420), f"Play free at {site}", font=font(21), fill=(255,255,255,190), anchor="mm")
+
+
+def _tool_spotlight(image, config, draft, variant, accent):
+    d = ImageDraw.Draw(image)
+    _brand(d, config, accent)
+    d.text((82, 245), str(draft.get("category", "SCHOOL TOOLS")).upper()[:28], font=font(27, True), fill=accent)
+    d.rounded_rectangle((82, 298, 270, 306), radius=4, fill=accent)
+    title_font = font(62, True)
+    y = 390
+    for line in _fit_lines(d, draft.get("title", "A smarter way to learn"), title_font, 820, 4):
+        d.text((82, y), line, font=title_font, fill="#FFFFFF")
+        y += 82
+    d.rounded_rectangle((70, 760, 930, 1110), radius=38, fill=(255,255,255,245))
+    benefit_font = font(38, True)
+    y = 835
+    for line in _fit_lines(d, draft.get("benefit", "Make learning and teaching easier."), benefit_font, 730, 5):
+        d.text((125, y), line, font=benefit_font, fill="#172033")
+        y += 65
+    cta = str(draft.get("cta", "Explore free tools")).upper()
+    d.rounded_rectangle((82, 1200, 918, 1338), radius=30, fill=accent)
+    d.text((500, 1268), cta[:38] + "  →", font=font(30, True), fill="#FFFFFF", anchor="mm")
+    site = config.get("website_url", "").replace("https://", "").replace("http://", "").rstrip("/")
+    if site:
+        d.text((500, 1390), site, font=font(22, True), fill=(255,255,255,190))
+
 
 def render_pin(config, draft):
-    brand = config.get("brand", {})
-    accent = brand.get("accent_color", "#8B5CF6")
-    variant = int(draft.get("source_id", "0") or 0) % 3
+    accent = config.get("brand", {}).get("accent_color", "#8B5CF6")
+    seed = str(draft.get("source_id", draft.get("id", "0")))
+    variant = int(hashlib.sha256(seed.encode("utf-8")).hexdigest()[:8], 16) % 3
     image = _base(config, variant, accent)
     if draft.get("kind") == "word_builder":
         _word_builder(image, config, draft, variant, accent)
+    elif draft.get("kind") == "tool_spotlight":
+        _tool_spotlight(image, config, draft, variant, accent)
     else:
         _quiz(image, config, draft, variant, accent)
     path = ROOT / draft["image_path"]
