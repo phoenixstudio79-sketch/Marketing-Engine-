@@ -7,7 +7,7 @@ def build_drafts(config,content,keywords,count=5):
  day=max(0,(date.today()-start).days)
  result=[]
  for offset in range(min(count,len(campaigns))):
-  item=campaigns[(day*5+offset)%len(campaigns)]
+  item=campaigns[(day+offset)%len(campaigns)]
   title=item["headline"]
   desc=item["benefit"]+" "+" ".join(item.get("keywords",[])[:3])+" "+" ".join(keywords.get("primary",[])[:2])
   ident=hashlib.sha256((item["id"]+"|"+title+"|"+str(day)).encode()).hexdigest()[:16]
